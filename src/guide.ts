@@ -133,7 +133,7 @@ export function createGuide(canvas: HTMLCanvasElement, calm: boolean): Guide {
 
   const trophy = held();
   const gold = 0xffc91f;
-  box(trophy, 2.6, 0.9, 2.2, 0x2b0610, 0, 0.2, 0.8, 0.15);
+  box(trophy, 2.6, 0.9, 2.2, 0x04192b, 0, 0.2, 0.8, 0.15);
   disc(trophy, 0.42, 1.5, gold, 0, 1.2, 0.8);
   const cup = new Mesh(new CylinderGeometry(1.75, 0.8, 2.8, 24), paint(gold));
   cup.position.set(0, 3.1, 0.8);

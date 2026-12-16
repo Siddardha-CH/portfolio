@@ -42,7 +42,7 @@ export const worlds: World[] = [
     line: "Hi, I'm Siddardha. Here's what I've won and earned so far. Pick one and I'll show you the story.",
     meta: "Platform Lead at PlantED. Final-year CSE, graduating in 2027",
     links: [{ label: "See my projects", href: "#2" }, { label: "Certificates", href: "#certificates" }],
-    bg: "#cf1238", ink: "#ffffff", card: "#2b0610", cardInk: "#fff1e6", hot: "#ffc91f", hotInk: "#2b0610",
+    bg: "#8fd0ff", ink: "#04192b", card: "#ffffff", cardInk: "#04192b", hot: "#04192b", hotInk: "#ffffff",
   },
   {
     id: "creditsense", name: "CreditSense",
