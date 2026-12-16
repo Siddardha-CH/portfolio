@@ -1,23 +1,10 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react-swc";
-import path from "path";
+import { defineConfig, type Plugin } from "vite";
+import { page } from "./src/render.ts";
 
-export default defineConfig(({ mode }) => ({
-  base: "/",
+// The words are written into the HTML at build time, so the page reads fine before any script runs.
+const words = (): Plugin => ({
+  name: "words",
+  transformIndexHtml: { order: "pre", handler: (html) => html.replace("<!--page-->", page()) },
+});
 
-  server: {
-    host: "::",
-    port: 8080,
-  },
-
-  plugins: [
-    react(),
-  ].filter(Boolean),
-
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
-  },
-}));
-
+export default defineConfig({ plugins: [words()], build: { chunkSizeWarningLimit: 700 } });
