@@ -8,8 +8,8 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 
 // His looks, in one place.
 const LOOK = {
-  skin: 0xb97a56, shade: 0x9c6142, hair: 0x1a1412, eye: 0x14110f, white: 0xffffff, mouth: 0x5a1f1a,
-  jeans: 0x27324f, shoe: 0xf4f4f4, sole: 0xd0d0d0, phones: 0x22242a,
+  skin: 0xb5754c, shade: 0x97593a, hair: 0x1a1412, beard: 0x38261d, eye: 0x14110f, white: 0xffffff, mouth: 0x5a1f1a,
+  trousers: 0xd9cba3, shoe: 0xf4f4f4, sole: 0xd0d0d0, clip: 0x22242a,
 };
 // One hoodie per screen, in the order of content.ts.
 const HOODIES = [0xffffff, 0xffc91f, 0x2438ff, 0x7dffb0, 0xffffff, 0xff9fd2, 0x7a1fff, 0xff6a3d, 0xff5533];
@@ -63,7 +63,7 @@ export function createGuide(canvas: HTMLCanvasElement, calm: boolean): Guide {
   const root = group(scene);
   const leg = (s: number) => {
     const g = group(root, s * 1.45, 4.6, 0);
-    box(g, 2.5, 4.2, 2.9, LOOK.jeans, 0, -1.7, 0);
+    box(g, 2.5, 4.2, 2.9, LOOK.trousers, 0, -1.7, 0);
     box(g, 2.7, 1.1, 4, LOOK.shoe, 0, -3.9, 0.5, 0.45);
     box(g, 2.75, 0.4, 4.1, LOOK.sole, 0, -4.35, 0.5, 0.18);
     return g;
@@ -95,6 +95,15 @@ export function createGuide(canvas: HTMLCanvasElement, calm: boolean): Guide {
   box(head, 7.2, 4.4, 2.2, LOOK.hair, 0, 4.1, -2.3, 0.7);
   box(head, 4.6, 1.5, 1.7, LOOK.hair, -1.2, 6.5, 2.7, 0.6).rotation.z = 0.16;
   box(head, 2.6, 1.3, 1.5, LOOK.hair, 2, 6.2, 2.6, 0.5).rotation.z = -0.22;
+  // Loose curls along the top and the fringe.
+  const curls = [[-2.9, 6.9, 1.9, 1.7], [-1.5, 7.4, 2.4, 1.8], [0.1, 7.5, 2.3, 1.9], [1.7, 7.3, 2.3, 1.8], [2.9, 6.8, 1.8, 1.6], [-2.2, 7.4, -0.4, 2.1], [0.2, 7.7, 0, 2.2], [2.3, 7.4, -0.4, 2], [-0.6, 6.3, 3, 1.4], [1, 6.2, 3, 1.3]];
+  for (const [x, y, z, size] of curls) box(head, size, size * 0.9, size, LOOK.hair, x, y, z, size * 0.42).rotation.z = x * 0.22;
+  // A short full beard: chin, both cheeks, moustache.
+  box(head, 7.02, 1.15, 5.2, LOOK.beard, 0, 0.45, 0.5, 0.55);
+  for (const s of [-1, 1]) {
+    box(head, 0.95, 2.1, 2.3, LOOK.beard, s * 3.02, 1.5, 1.92, 0.35);
+    box(head, 1.35, 0.42, 0.3, LOOK.beard, s * 0.72, 2.1, 3.02, 0.14).rotation.z = s * -0.14;
+  }
   const eyes = [-1.5, 1.5].map((x) => {
     const g = group(head, x, 3.5, 3);
     box(g, 1, 1.35, 0.25, LOOK.eye, 0, 0, 0, 0.12);
@@ -106,15 +115,18 @@ export function createGuide(canvas: HTMLCanvasElement, calm: boolean): Guide {
   brows[1].rotation.z = -0.1;
   box(head, 0.8, 0.7, 0.5, LOOK.shade, 0, 2.6, 3.05, 0.2);
   // A smile: a wide middle with both corners turned up. It stretches open when he talks.
+  // Sunglasses, for the winner's screen.
+  const shades = group(head, 0, 3.6, 3.3);
+  for (const s of [-1, 1]) {
+    box(shades, 2.5, 1.7, 0.4, 0x0c0c10, s * 1.5, 0, 0, 0.4);
+    box(shades, 0.9, 0.22, 0.1, 0x8f97ab, s * 1.5 - 0.35, 0.4, 0.2, 0.05).rotation.z = 0.5;
+    box(shades, 0.3, 0.4, 3.4, 0x0c0c10, s * 3.55, 0.35, -1.5, 0.1);
+  }
+  box(shades, 0.9, 0.35, 0.35, 0x0c0c10, 0, 0.35, 0, 0.12);
   const lips = group(head, 0, 1.4, 3);
   box(lips, 1.9, 0.42, 0.2, LOOK.mouth, 0, 0, 0, 0.12);
   for (const s of [-1, 1]) box(lips, 0.85, 0.42, 0.2, LOOK.mouth, s * 1.15, 0.26, 0, 0.12).rotation.z = s * 0.75;
   box(lips, 1.6, 0.16, 0.1, LOOK.white, 0, 0.12, 0.09, 0.04);
-  const ring = new Mesh(new TorusGeometry(2.75, 0.34, 8, 28), paint(LOOK.phones));
-  ring.rotation.x = Math.PI / 2;
-  ring.position.set(0, 6.2, 0.2);
-  body.add(ring);
-  for (const s of [-1, 1]) box(body, 1, 2, 2, LOOK.phones, s * 2.7, 5.7, 2, 0.4);
 
   /* ---- one prop per screen; the ghost and the bug float by themselves ---- */
   const held = () => { const g = group(armL, 0, -5.6, 0.9); g.rotation.x = 1.1; return g; };
@@ -136,7 +148,7 @@ export function createGuide(canvas: HTMLCanvasElement, calm: boolean): Guide {
   const clipboard = held();
   box(clipboard, 4, 5, 0.4, 0x8a5a33, 0, 1.6, 0.6, 0.15);
   box(clipboard, 3.4, 4.1, 0.2, LOOK.white, 0, 1.4, 0.85, 0.08);
-  box(clipboard, 1.4, 0.6, 0.5, LOOK.phones, 0, 3.9, 0.85, 0.15);
+  box(clipboard, 1.4, 0.6, 0.5, LOOK.clip, 0, 3.9, 0.85, 0.15);
   for (const y of [2.5, 1.6, 0.7]) box(clipboard, 2.4, 0.3, 0.1, 0x2438ff, 0, y, 1, 0.04);
 
   const coins = held();
@@ -188,6 +200,7 @@ export function createGuide(canvas: HTMLCanvasElement, calm: boolean): Guide {
     cloth.color.setHex(HOODIES[wearing]);
     trim.color.copy(new Color(HOODIES[wearing])).multiplyScalar(0.82);
     props.forEach((p, n) => (p.visible = n === wearing));
+    shades.visible = props[wearing] === trophy;
   }
 
   /* ---- movement: every joint eases toward where it should be ---- */

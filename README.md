@@ -15,7 +15,7 @@ npm run build    # type-check, then build to dist/
 | To change | Edit |
 |---|---|
 | Any words, links, colours, achievements, numbers or certificates | `src/content.ts` |
-| Your photo in the About section | put it in `public/`, then set `photo` in `src/content.ts` |
+| Your photos in the About section | put them in `public/`, then set `photo` and `photoOff` in `src/content.ts` |
 | How the 3D figure looks | `LOOK` and `HOODIES` in `src/guide.ts` |
 | A demo window | `src/toys.ts` |
 | Layout and type | `src/style.css` |

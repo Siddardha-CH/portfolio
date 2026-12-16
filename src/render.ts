@@ -43,7 +43,7 @@ export function page() {
     <p class="lead">${esc(about.lead)}</p>
     ${about.body.map((p) => `<p>${esc(p)}</p>`).join("")}
   </div>
-  <figure class="portrait">${me.photo ? `<img src="${me.photo}" alt="${me.first} ${me.last}">` : `<img class="stand-in" alt="A small blocky figure of ${me.first} in a hoodie, waving" hidden>`}</figure>
+  <figure class="portrait">${me.photo ? `<img src="${me.photo}" width="960" height="1200" loading="lazy" alt="${me.first} ${me.last} in a black suit and tie">${me.photoOff ? `<img class="off" src="${me.photoOff}" width="640" height="800" loading="lazy" alt="${me.first} in sunglasses at an outdoor concert"><button type="button" aria-pressed="false">Off duty</button>` : ""}` : `<img class="stand-in" alt="A small blocky figure of ${me.first} in a hoodie, waving" hidden>`}</figure>
   <div class="journey">
     <h3>How I got here</h3>
     <dl>${journey.map(([y, t]) => `<div><dt>${y}</dt><dd>${esc(t)}</dd></div>`).join("")}</dl>

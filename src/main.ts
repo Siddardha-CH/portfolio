@@ -119,6 +119,12 @@ addEventListener("pointermove", (e) => {
   guide.look((e.clientX - r.left - r.width / 2) / (innerWidth * 0.5), (e.clientY - r.top - r.height * 0.35) / (innerHeight * 0.5));
 }, { passive: true });
 
+const swap = document.querySelector<HTMLButtonElement>(".portrait button");
+swap?.addEventListener("click", () => {
+  const off = swap.parentElement!.classList.toggle("is-off");
+  swap.setAttribute("aria-pressed", String(off));
+});
+
 /* ---- start ---- */
 const start = /^#([1-9])$/.exec(location.hash);
 if (start && +start[1] <= N) {

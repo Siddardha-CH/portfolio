@@ -20,8 +20,9 @@ export const me = {
   github: "https://github.com/Siddardha-CH",
   linkedin: "https://www.linkedin.com/in/siddardha-c-5baba0204/",
   leetcode: "https://leetcode.com/u/siddardha_1712/",
-  // Drop a picture in /public (say me.jpg) and write "/me.jpg" here. Until then the 3D figure stands in.
-  photo: "",
+  // Both pictures live in /public. Without a photo the 3D figure stands in; photoOff is the one behind the button.
+  photo: "/me.webp",
+  photoOff: "/me-off-duty.webp",
 };
 
 // The first screen. Each one is a tile: the big words, the small words, and what shows when it is picked.
