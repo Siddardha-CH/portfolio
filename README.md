@@ -1,6 +1,6 @@
 # Siddardha Chiluveru, portfolio
 
-Eight projects, each on its own full-screen colour with a small working demo, and a 3D figure who talks you through them.
+Achievements first, then eight projects, each on its own full-screen colour with a small working demo, and a 3D figure who talks you through them.
 
 Built with Vite, TypeScript and Three.js. No framework.
 
@@ -14,7 +14,7 @@ npm run build    # type-check, then build to dist/
 
 | To change | Edit |
 |---|---|
-| Any words, links, colours, numbers or certificates | `src/content.ts` |
+| Any words, links, colours, achievements, numbers or certificates | `src/content.ts` |
 | Your photo in the About section | put it in `public/`, then set `photo` in `src/content.ts` |
 | How the 3D figure looks | `LOOK` and `HOODIES` in `src/guide.ts` |
 | A demo window | `src/toys.ts` |

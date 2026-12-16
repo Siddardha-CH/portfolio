@@ -1,9 +1,22 @@
 // One small working demo per project. The logic is real, the data is made up.
+import { achievements } from "./content";
+
 type Toy = (card: HTMLElement, calm: boolean) => void;
 const q = <T extends HTMLElement>(r: HTMLElement, s: string) => r.querySelector<T>(s)!;
 const qq = <T extends HTMLElement>(r: HTMLElement, s: string) => [...r.querySelectorAll<T>(s)];
 const rupees = (n: number) => "₹" + n.toLocaleString("en-IN");
 const press = (all: HTMLElement[], i: number) => all.forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+
+/* ---- Achievements: pick a tile, read the story. These are real. ---- */
+const trophies: Toy = (card) => {
+  card.innerHTML = `<div class="toy"><h3>What I've won and earned</h3>
+    <div class="wins">${achievements.map(([big, small]) => `<button type="button"><b>${big}</b><span>${small}</span></button>`).join("")}</div>
+    <p class="verdict story" aria-live="polite"></p></div>`;
+  const tiles = qq(card, ".wins button");
+  const pick = (i: number) => { press(tiles, i); q(card, ".story").textContent = achievements[i][2]; };
+  tiles.forEach((b, i) => b.addEventListener("click", () => pick(i)));
+  pick(0);
+};
 
 /* ---- CreditSense: the GSTIN gate, with the real check-character sum ---- */
 const B36 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -253,4 +266,4 @@ const designmate: Toy = (card, calm) => {
   out.textContent = talk[0][1];
 };
 
-export const toys: Record<string, Toy> = { creditsense, budget, ghost, offerledger, recoup, smartattend, coderefine, designmate };
+export const toys: Record<string, Toy> = { achievements: trophies, creditsense, budget, ghost, offerledger, recoup, smartattend, coderefine, designmate };

@@ -24,7 +24,25 @@ export const me = {
   photo: "",
 };
 
+// The first screen. Each one is a tile: the big words, the small words, and what shows when it is picked.
+export const achievements: [string, string, string][] = [
+  ["Top 14%", "HackerRank Orchestrate", "Rank 620 of 4,448, with an agent that plans ad budgets."],
+  ["#1", "Ghost Data, day one", "First on the live leaderboard on day one. I kept going and raised my score from 67.2 to 71.1."],
+  ["873", "TCS CodeVita global rank", "Season 13, and the best result in my college."],
+  ["Runner-up", "AGENTX Hackathon", "Finance domain, with a loan status agent built on Salesforce."],
+  ["933", "LeetCode problems", "Contest rating 1,698, and a longest streak of 299 days."],
+  ["CCNA 1-3", "Cisco certificates", "All three CCNA courses, plus Machine Learning from NPTEL and Salesforce Agentforce Specialist."],
+];
+
+// The full-screen stops, in order. Achievements come first, then the projects.
 export const worlds: World[] = [
+  {
+    id: "achievements", name: "Achievements",
+    line: "Hi, I'm Siddardha. Here's what I've won and earned so far. Pick one and I'll show you the story.",
+    meta: "Platform Lead at PlantED. Final-year CSE, graduating in 2027",
+    links: [{ label: "See my projects", href: "#2" }, { label: "Certificates", href: "#certificates" }],
+    bg: "#cf1238", ink: "#ffffff", card: "#2b0610", cardInk: "#fff1e6", hot: "#ffc91f", hotInk: "#2b0610",
+  },
   {
     id: "creditsense", name: "CreditSense",
     line: "I check the paperwork first, then score the loan, then show every point behind the score.",

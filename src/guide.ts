@@ -11,8 +11,8 @@ const LOOK = {
   skin: 0xb97a56, shade: 0x9c6142, hair: 0x1a1412, eye: 0x14110f, white: 0xffffff, mouth: 0x5a1f1a,
   jeans: 0x27324f, shoe: 0xf4f4f4, sole: 0xd0d0d0, phones: 0x22242a,
 };
-// One hoodie per project, in the order of content.ts.
-const HOODIES = [0xffc91f, 0x2438ff, 0x7dffb0, 0xffffff, 0xff9fd2, 0x7a1fff, 0xff6a3d, 0xff5533];
+// One hoodie per screen, in the order of content.ts.
+const HOODIES = [0xffffff, 0xffc91f, 0x2438ff, 0x7dffb0, 0xffffff, 0xff9fd2, 0x7a1fff, 0xff6a3d, 0xff5533];
 const HOP = 0.62; // seconds
 
 export interface Guide {
@@ -116,8 +116,22 @@ export function createGuide(canvas: HTMLCanvasElement, calm: boolean): Guide {
   body.add(ring);
   for (const s of [-1, 1]) box(body, 1, 2, 2, LOOK.phones, s * 2.7, 5.7, 2, 0.4);
 
-  /* ---- one prop per project; the ghost and the bug float by themselves ---- */
+  /* ---- one prop per screen; the ghost and the bug float by themselves ---- */
   const held = () => { const g = group(armL, 0, -5.6, 0.9); g.rotation.x = 1.1; return g; };
+
+  const trophy = held();
+  const gold = 0xffc91f;
+  box(trophy, 2.6, 0.9, 2.2, 0x2b0610, 0, 0.2, 0.8, 0.15);
+  disc(trophy, 0.42, 1.5, gold, 0, 1.2, 0.8);
+  const cup = new Mesh(new CylinderGeometry(1.75, 0.8, 2.8, 24), paint(gold));
+  cup.position.set(0, 3.1, 0.8);
+  trophy.add(cup);
+  disc(trophy, 1.9, 0.35, gold, 0, 4.5, 0.8);
+  for (const s of [-1, 1]) {
+    const ear = new Mesh(new TorusGeometry(0.8, 0.22, 8, 20), paint(gold));
+    ear.position.set(s * 1.75, 3.4, 0.8);
+    trophy.add(ear);
+  }
 
   const clipboard = held();
   box(clipboard, 4, 5, 0.4, 0x8a5a33, 0, 1.6, 0.6, 0.15);
@@ -166,7 +180,7 @@ export function createGuide(canvas: HTMLCanvasElement, calm: boolean): Guide {
   box(pencil, 1.02, 0.8, 1.02, 0xff9fd2, 0, 5, 0.8, 0.2);
   box(pencil, 0.6, 0.8, 0.6, LOOK.hair, 0, -0.9, 0.8, 0.25);
 
-  const props = [clipboard, coins, ghost, lens, phone, camera, bug, pencil];
+  const props = [trophy, clipboard, coins, ghost, lens, phone, camera, bug, pencil];
 
   let wearing = 0;
   function wear(i: number) {
@@ -275,7 +289,7 @@ export function createGuide(canvas: HTMLCanvasElement, calm: boolean): Guide {
       cam.position.set(-0.6, 13, 60);
       cam.lookAt(-0.6, 9.9, 0);
       cam.updateProjectionMatrix();
-      wear(0);
+      wear(1);
       root.rotation.y = -0.2;
       head.rotation.set(0, 0.1, 0.07);
       armL.rotation.set(-1.15, 0, -0.1);
