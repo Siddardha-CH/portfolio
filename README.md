@@ -1,6 +1,6 @@
 # Siddardha Chiluveru, portfolio
 
-Achievements first, then eight projects, each on its own full-screen colour with a small working demo, and a 3D figure who talks you through them.
+Achievements first, then open source, then eight projects, each on its own full-screen colour with a small working demo, and a 3D figure who talks you through them.
 
 Built with Vite, TypeScript and Three.js. No framework.
 

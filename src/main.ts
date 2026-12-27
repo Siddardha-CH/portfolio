@@ -5,22 +5,23 @@ import type { Guide } from "./guide";
 const $ = <T extends Element>(s: string, r: ParentNode = document) => r.querySelector<T>(s)!;
 const $$ = <T extends Element>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const N = worlds.length;
 
 document.documentElement.classList.add("js");
 const run = $<HTMLElement>(".run"), stage = $<HTMLElement>(".stage"), strip = $<HTMLElement>(".strip");
-const sheets = $$<HTMLElement>(".sheet"), cards = $$<HTMLElement>(".card");
+const sheets = $$<HTMLElement>(".sheet"), N = sheets.length, solo = N === 1; // the open source page has one screen
+const at = sheets.map((s) => +s.dataset.i!); // which world each screen shows
+const cards = $$<HTMLElement>(".card");
 const layer = $<HTMLElement>(".guide"), shadow = $<HTMLElement>(".guide .shadow"), canvas = $<HTMLCanvasElement>(".guide canvas");
 const theme = $<HTMLMetaElement>('meta[name="theme-color"]');
 
-worlds.forEach((w, i) => toys[w.id](cards[i], calm));
+cards.forEach((c, i) => toys[worlds[at[i]].id](c, calm));
 
 /* ---- speech: the line is always laid out in full, so the bubble keeps its size while he talks ---- */
 let guide: Guide | null = null;
 let timer = 0;
 const lines = sheets.map((s) => $<HTMLElement>(".line", s));
 function show(i: number, n: number) {
-  const t = worlds[i].line;
+  const t = worlds[at[i]].line;
   lines[i].innerHTML = `<span class="said"></span><span class="unsaid"></span>`;
   lines[i].firstElementChild!.textContent = t.slice(0, n);
   lines[i].lastElementChild!.textContent = t.slice(n);
@@ -28,12 +29,12 @@ function show(i: number, n: number) {
 function quiet(i: number) {
   clearTimeout(timer);
   guide?.talk(false);
-  if (i >= 0) show(i, worlds[i].line.length);
+  if (i >= 0) show(i, worlds[at[i]].line.length);
 }
 function say(i: number) {
   clearTimeout(timer);
   if (calm) return;
-  const t = worlds[i].line;
+  const t = worlds[at[i]].line;
   let n = 0;
   (function step() {
     show(i, ++n);
@@ -49,8 +50,8 @@ const runLength = () => run.offsetHeight - stage.offsetHeight;
 const hold = (f: number) => { const x = Math.min(1, Math.max(0, (f - 0.22) / 0.56)); return x * x * (3 - 2 * x); };
 
 function place() {
-  const raw = Math.min(1, Math.max(0, (scrollY - run.offsetTop) / runLength())) * (N - 1);
-  const low = Math.min(N - 2, Math.floor(raw));
+  const raw = solo ? 0 : Math.min(1, Math.max(0, (scrollY - run.offsetTop) / runLength())) * (N - 1);
+  const low = Math.max(0, Math.min(N - 2, Math.floor(raw)));
   const f = hold(raw - low), pos = low + f, now = Math.round(pos);
   sheets.forEach((s, i) => {
     const on = (i === low && f < 1) || (i === low + 1 && f > 0);
@@ -68,7 +69,7 @@ function enter(i: number) {
   active = i;
   sheets.forEach((s, n) => (s.inert = n !== i));
   cards.forEach((c, n) => (c.inert = n !== i));
-  theme.content = worlds[i].bg;
+  theme.content = worlds[at[i]].bg;
   if (first) { if (!calm) show(i, 0); return; }
   history.replaceState(null, "", `#${i + 1}`);
   hop();
@@ -77,11 +78,11 @@ function enter(i: number) {
 function hop() {
   const i = active;
   if (calm || !guide || !arrived) {
-    guide?.dress(i);
+    guide?.dress(at[i]);
     if (arrived) say(i); else if (!calm) show(i, 0);
     return;
   }
-  guide.hop(i);
+  guide.hop(at[i]);
   shadow.animate([{ transform: "scale(1)" }, { transform: "scale(0.5)", offset: 0.5 }, { transform: "scale(1)" }], { duration: 620 });
   $(".bubble", sheets[i]).animate([{ transform: "scale(0.9)" }, { transform: "scale(1.02)", offset: 0.6 }, { transform: "none" }], { duration: 320, easing: "ease-out" });
   show(i, 0);
@@ -109,8 +110,9 @@ document.addEventListener("click", (e) => {
 });
 addEventListener("keydown", (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey || (e.target instanceof Element && e.target.matches("input, textarea"))) return;
-  const n = +e.key;
-  if (n >= 1 && n <= N) go(n - 1);
+  if (solo || !/^\d$/.test(e.key)) return;
+  const n = +e.key || 10; // 0 is the tenth screen
+  if (n <= N) go(n - 1);
 });
 layer.addEventListener("click", () => hop());
 addEventListener("pointermove", (e) => {
@@ -126,8 +128,8 @@ swap?.addEventListener("click", () => {
 });
 
 /* ---- start ---- */
-const start = /^#([1-9])$/.exec(location.hash);
-if (start && +start[1] <= N) {
+const start = /^#(\d{1,2})$/.exec(location.hash);
+if (!solo && start && +start[1] >= 1 && +start[1] <= N) {
   history.scrollRestoration = "manual";
   scrollTo({ top: run.offsetTop + ((+start[1] - 1) / (N - 1)) * runLength(), behavior: "instant" });
 }
@@ -135,7 +137,7 @@ place();
 
 import("./guide").then(({ createGuide }) => {
   guide = createGuide(canvas, calm);
-  guide.dress(active);
+  guide.dress(at[active]);
   layer.style.visibility = "visible";
   // His portrait further down is drawn the first time the reader gets near it.
   const stand = document.querySelector<HTMLImageElement>(".stand-in");

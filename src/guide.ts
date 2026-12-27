@@ -12,7 +12,7 @@ const LOOK = {
   trousers: 0xd9cba3, shoe: 0xf4f4f4, sole: 0xd0d0d0, clip: 0x22242a,
 };
 // One hoodie per screen, in the order of content.ts.
-const HOODIES = [0xffffff, 0xffc91f, 0x2438ff, 0x7dffb0, 0xffffff, 0xff9fd2, 0x7a1fff, 0xff6a3d, 0xff5533];
+const HOODIES = [0xffffff, 0x7a1fff, 0xffc91f, 0x2438ff, 0x7dffb0, 0xffffff, 0xff9fd2, 0x7a1fff, 0xff6a3d, 0xff5533];
 const HOP = 0.62; // seconds
 
 export interface Guide {
@@ -145,6 +145,13 @@ export function createGuide(canvas: HTMLCanvasElement, calm: boolean): Guide {
     trophy.add(ear);
   }
 
+  // A branch that joins the main line again.
+  const branch = held();
+  const rod = (x: number, y: number, long: number, lean: number) => (box(branch, 0.42, long, 0.42, 0x150a2b, x, y, 0.8, 0.15).rotation.z = lean);
+  rod(-0.9, 2.3, 4, 0);
+  rod(0.35, 2.05, 2.9, -0.95);
+  for (const [x, y, c] of [[-0.9, 0.3, 0x2438ff], [-0.9, 4.4, 0xffc91f], [1.6, 2.95, 0xff5533]]) box(branch, 1.5, 1.5, 1.5, c, x, y, 0.8, 0.5);
+
   const clipboard = held();
   box(clipboard, 4, 5, 0.4, 0x8a5a33, 0, 1.6, 0.6, 0.15);
   box(clipboard, 3.4, 4.1, 0.2, LOOK.white, 0, 1.4, 0.85, 0.08);
@@ -192,7 +199,7 @@ export function createGuide(canvas: HTMLCanvasElement, calm: boolean): Guide {
   box(pencil, 1.02, 0.8, 1.02, 0xff9fd2, 0, 5, 0.8, 0.2);
   box(pencil, 0.6, 0.8, 0.6, LOOK.hair, 0, -0.9, 0.8, 0.25);
 
-  const props = [trophy, clipboard, coins, ghost, lens, phone, camera, bug, pencil];
+  const props = [trophy, branch, clipboard, coins, ghost, lens, phone, camera, bug, pencil];
 
   let wearing = 0;
   function wear(i: number) {
@@ -302,7 +309,7 @@ export function createGuide(canvas: HTMLCanvasElement, calm: boolean): Guide {
       cam.position.set(-0.6, 13, 60);
       cam.lookAt(-0.6, 9.9, 0);
       cam.updateProjectionMatrix();
-      wear(1);
+      wear(2);
       root.rotation.y = -0.2;
       head.rotation.set(0, 0.1, 0.07);
       armL.rotation.set(-1.15, 0, -0.1);

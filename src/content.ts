@@ -1,4 +1,5 @@
 // Every word and link on the page lives here. Change this file to update the site.
+import { projects, pulls, span } from "./log.ts";
 
 export interface World {
   id: string;
@@ -35,14 +36,21 @@ export const achievements: [string, string, string][] = [
   ["CCNA 1-3", "Cisco certificates", "All three CCNA courses, plus Machine Learning from NPTEL."],
 ];
 
-// The full-screen stops, in order. Achievements come first, then the projects.
+// The full-screen stops, in order. Achievements come first, then open source, then the projects.
 export const worlds: World[] = [
   {
     id: "achievements", name: "Achievements",
     line: "Hi, I'm Siddardha. Here's what I've won and earned so far. Pick one and I'll show you the story.",
     meta: "Platform Lead at PlantED. Final-year CSE, graduating in 2027",
-    links: [{ label: "See my projects", href: "#2" }, { label: "Certificates", href: "#certificates" }],
+    links: [{ label: "See my projects", href: "#3" }, { label: "Certificates", href: "#certificates" }],
     bg: "#8fd0ff", ink: "#04192b", card: "#ffffff", cardInk: "#04192b", hot: "#04192b", hotInk: "#ffffff",
+  },
+  {
+    id: "opensource", name: "Open source",
+    line: `${pulls.length} of my pull requests merged into ${projects.length} projects. Pick a square to see one.`,
+    meta: `${span}. Bug fixes, tests and small features, mostly Java`,
+    links: [{ label: `See all ${pulls.length}`, href: "/open-source/" }, { label: "GitHub", href: "https://github.com/Siddardha-CH" }],
+    bg: "#7dffb0", ink: "#150a2b", card: "#ffffff", cardInk: "#150a2b", hot: "#150a2b", hotInk: "#7dffb0",
   },
   {
     id: "creditsense", name: "CreditSense",
@@ -144,7 +152,6 @@ export const alsoFinished = "Also finished: Networking Essentials (Cisco), Intro
 // Open source. The full list of merged pull requests is src/open-source.json (refresh it with: npm run open-source).
 const pull = (repo: string, n: number) => `https://github.com/${repo}/pull/${n}`;
 export const openSource = {
-  lead: "Bug fixes, tests and small features in other people's projects, mostly Java. Each one was accepted by the people who run that project.",
   // The ones worth reading first: what changed, where, and the pull request.
   picks: [
     ["A crash can no longer bring a deleted key back", "flashkv, a database engine", pull("sidhvik17/flashkv", 42)],

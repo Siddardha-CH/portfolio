@@ -1,78 +1,59 @@
 import { about, alsoFinished, certificates, journey, me, numbers, numbersDate, openSource, worlds } from "./content.ts";
-import log from "./open-source.json" with { type: "json" };
+import { checked, day, link, projects, pulls, tone } from "./log.ts";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const out = (href: string) => (href.startsWith("http") ? `href="${href}" target="_blank" rel="noopener"` : `href="${href}"`);
 
-function sheet(i: number) {
+// One full screen. On its own page (solo) the menus lead back to the portfolio.
+function sheet(i: number, solo = false) {
+  const home = solo ? "/" : "";
   const w = worlds[i];
-  const tag = i === 0 ? "h1" : "div";
-  const hide = i === 0 ? "" : ' aria-hidden="true"';
+  const tag = i === 0 || solo ? "h1" : "div";
+  const hide = i === 0 || solo ? "" : ' aria-hidden="true"';
   return `
 <div class="sheet" data-i="${i}" style="--bg:${w.bg};--ink:${w.ink}">
   <${tag} class="name"${hide}><span class="first">${me.first}</span> <span class="last">${me.last}</span></${tag}>
-  <nav class="nav" aria-label="Main"><a href="#work" data-go="1">Work</a><a href="#open-source">Open source</a><a href="#about">About</a><a class="box" href="#hello">Say hello</a></nav>
+  <nav class="nav" aria-label="Main">${solo ? `<a href="/#3">Work</a>` : `<a href="#work" data-go="2">Work</a><a href="/open-source/" data-go="1">Open source</a>`}<a href="${home}#about">About</a><a class="box" href="${home}#hello">Say hello</a></nav>
   <div class="side">
     <div class="bubble">
       <h2>${w.name}</h2>
       <p class="line">${esc(w.line)}</p>
       <p class="meta">${esc(w.meta)}</p>
-      <p class="links">${w.links.map((l, n) => `<a class="${n ? "plain" : "box"}" ${out(l.href)}${/^#\d$/.test(l.href) ? ` data-go="${+l.href.slice(1) - 1}"` : ""}>${l.label}</a>`).join("")}</p>
+      <p class="links">${(solo ? [{ label: "See the list", href: "#list" }, w.links[1]] : w.links).map((l, n) => `<a class="${n ? "plain" : "box"}" ${out(l.href)}${/^#\d$/.test(l.href) ? ` data-go="${+l.href.slice(1) - 1}"` : ""}>${l.label}</a>`).join("")}</p>
     </div>
     <div class="slot"></div>
   </div>
-  <ol class="list" aria-label="Jump to a screen">${worlds.map((x, n) => `<li><button type="button" data-go="${n}"${n === i ? ' aria-current="true"' : ""}>${x.name}</button></li>`).join("")}</ol>
-  <div class="foot"><p class="open"><b>Open to SDE internships and entry-level roles.</b><span>Scroll, or press 1 to ${worlds.length}. Every window works, so touch things.</span></p></div>
+  <ol class="list" aria-label="Jump to a screen">${worlds.map((x, n) => `<li>${solo ? `<a href="/#${n + 1}"${n === i ? ' aria-current="page"' : ""}>${x.name}</a>` : `<button type="button" data-go="${n}"${n === i ? ' aria-current="true"' : ""}>${x.name}</button>`}</li>`).join("")}</ol>
+  <div class="foot"><p class="open"><b>Open to SDE internships and entry-level roles.</b><span>${solo ? `Scroll for all ${pulls.length}, project by project.` : "Scroll, or use the number keys. Every window works, so touch things."}</span></p></div>
 </div>`;
 }
 
-/* ---- open source: every number is counted from the list, so none of them can drift ---- */
-const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
-const year = (iso: string) => iso.slice(0, 4);
-const projects = [...new Set(log.merged.map((m) => m.repo))]
-  .map((repo) => ({ repo, name: repo.split("/")[1], pulls: log.merged.filter((m) => m.repo === repo) }))
-  .sort((a, b) => b.pulls.length - a.pulls.length || a.name.localeCompare(b.name));
-const first = log.merged[0].merged, last = log.merged[log.merged.length - 1].merged;
-const sameMonth = first.slice(0, 7) === last.slice(0, 7);
-const span = `${sameMonth ? day(first).split(" ")[0] : day(first)}${year(first) === year(last) ? "" : " " + year(first)} to ${day(last)} ${year(last)}`;
-const tones = ["#2438ff", "#ff5533", "#ffc91f", "#c2126b", "#8fd0ff", "#ffffff", "#7a1fff"];
-const picks = () => `<ul class="certs">${openSource.picks.map(([what, where, href]) => `<li><a ${out(href)}><b>${esc(what)}</b><span>${esc(where)}</span></a></li>`).join("")}</ul>`;
-
-function openSourceSection() {
-  return `
-<section class="oss" id="open-source" aria-labelledby="oss-title">
-  <div class="oss-top">
-    <p class="huge" aria-hidden="true">${log.merged.length}</p>
-    <div>
-      <h2 id="oss-title"><span class="sr">${log.merged.length} </span>pull requests merged into ${projects.length} open source projects</h2>
-      <p class="when">${span}</p>
-      <p>${esc(openSource.lead)}</p>
-      <a class="box" href="/open-source/">See all ${log.merged.length}</a>
-    </div>
-  </div>
-  ${picks()}
-</section>`;
-}
+const card = (i: number) => { const w = worlds[i]; return `<div class="card" id="toy-${w.id}" role="group" aria-label="${w.name}${/^(achievements|opensource)$/.test(w.id) ? "" : " demo"}" style="--card:${w.card};--card-ink:${w.cardInk};--hot:${w.hot};--hot-ink:${w.hotInk}"></div>`; };
+const stage = (screens: number[], solo = false) => `<div class="stage">
+    ${screens.map((i) => sheet(i, solo)).join("")}
+    <div class="reel"><div class="strip">${screens.map(card).join("")}</div></div>
+    <div class="guide" aria-hidden="true"><i class="shadow"></i><canvas></canvas></div>
+  </div>`;
 
 export function openSourcePage() {
   return `
-<main class="oss oss-page">
-  <nav class="oss-nav" aria-label="Main"><a href="/">${me.first} ${me.last}</a><a href="/#about">About</a><a class="box" href="/#hello">Say hello</a></nav>
-  <h1>${log.merged.length} merged.</h1>
-  <p class="oss-lead">Pull requests of mine that ${projects.length} open source projects accepted, ${span}. ${esc(openSource.lead)}</p>
-  <div class="wall">${log.merged.map((m) => {
-    const p = projects.findIndex((x) => x.repo === m.repo);
-    return `<a ${out(`https://github.com/${m.repo}/pull/${m.number}`)} style="--c:${tones[p % tones.length]}" aria-label="${esc(`${projects[p].name}: ${m.title}`)}"></a>`;
-  }).join("")}</div>
-  <p class="wall-caption small">One square for each, oldest first. Point at one to see what it is.</p>
+<a class="skip" href="#list">Skip to the list</a>
+<main>
+<section class="run" style="--n:1" aria-label="Open source">
+  ${stage([worlds.findIndex((w) => w.id === "opensource")], true)}
+</section>
+<section class="oss" id="list">
+  <h2 class="oss-all">Read these first</h2>
+  <ul class="certs">${openSource.picks.map(([what, where, href]) => `<li><a ${out(href)}><b>${esc(what)}</b><span>${esc(where)}</span></a></li>`).join("")}</ul>
   <section class="oss-own"><h2>${openSource.own.name}</h2><p>${esc(openSource.own.text)}</p><a class="box" ${out(openSource.own.href)}>See the project</a></section>
-  <h2 class="oss-all">Every one, by project</h2>
-  ${projects.map((p, n) => `<section class="oss-project">
-    <div><h3><i style="background:${tones[n % tones.length]}"></i><a ${out("https://github.com/" + p.repo)}>${esc(p.name)}</a></h3><p>${esc(openSource.about[p.repo] ?? "")}</p><p><b>${p.pulls.length} merged</b></p></div>
-    <ul>${p.pulls.map((m) => `<li><a ${out(`https://github.com/${m.repo}/pull/${m.number}`)}>${esc(m.title)}</a><span>#${m.number}, ${day(m.merged)}</span></li>`).join("")}</ul>
+  <h2 class="oss-all">All ${pulls.length}, by project</h2>
+  ${projects.map((p) => `<section class="oss-project">
+    <div><h3><i style="background:${tone(p.repo)}"></i><a ${out("https://github.com/" + p.repo)}>${esc(p.name)}</a></h3><p>${esc(openSource.about[p.repo] ?? "")}</p><p><b>${p.pulls.length} merged</b></p></div>
+    <ul>${p.pulls.map((m) => `<li><a ${out(link(m))}>${esc(m.title)}</a><span>#${m.number}, ${day(m.merged)}</span></li>`).join("")}</ul>
   </section>`).join("")}
-  <p class="small">Counted on ${day(log.checked)} ${year(log.checked)}. Only pull requests to other people's projects are here.</p>
+  <p class="small">Counted on ${checked}. Only pull requests to other people's projects are here.</p>
   <p class="oss-back"><a class="box" href="/">Back to the portfolio</a></p>
+</section>
 </main>`;
 }
 
@@ -81,13 +62,8 @@ export function page() {
 <a class="skip" href="#about">Skip to About</a>
 <main>
 <section class="run" id="work" style="--n:${worlds.length}" aria-label="Achievements and projects">
-  <div class="stage">
-    ${worlds.map((_, i) => sheet(i)).join("")}
-    <div class="reel"><div class="strip">${worlds.map((w) => `<div class="card" id="toy-${w.id}" role="group" aria-label="${w.name}${w.id === "achievements" ? "" : " demo"}" style="--card:${w.card};--card-ink:${w.cardInk};--hot:${w.hot};--hot-ink:${w.hotInk}"></div>`).join("")}</div></div>
-    <div class="guide" aria-hidden="true"><i class="shadow"></i><canvas></canvas></div>
-  </div>
+  ${stage(worlds.map((_, i) => i))}
 </section>
-${openSourceSection()}
 
 <section class="about" id="about">
   <div class="about-text">
@@ -121,7 +97,7 @@ ${openSourceSection()}
       <li><a ${out(me.linkedin)}>LinkedIn</a></li>
       <li><a ${out(me.github)}>GitHub</a></li>
       <li><a ${out(me.leetcode)}>LeetCode</a></li>
-      <li><a href="#work" data-go="1">Back to the projects</a></li>
+      <li><a href="#work" data-go="2">Back to the projects</a></li>
     </ul>
   </div>
   <p class="giant" aria-hidden="true">${[...me.first].map((c) => `<span>${c}</span>`).join("")}</p>

@@ -1,5 +1,6 @@
 // One small working demo per project. The logic is real, the data is made up.
 import { achievements } from "./content";
+import { link, projects, pulls, tone } from "./log";
 
 type Toy = (card: HTMLElement, calm: boolean) => void;
 const q = <T extends HTMLElement>(r: HTMLElement, s: string) => r.querySelector<T>(s)!;
@@ -16,6 +17,24 @@ const trophies: Toy = (card) => {
   const pick = (i: number) => { press(tiles, i); q(card, ".story").textContent = achievements[i][2]; };
   tiles.forEach((b, i) => b.addEventListener("click", () => pick(i)));
   pick(0);
+};
+
+/* ---- Open source: one square for each merged pull request. These are real too. ---- */
+const opensource: Toy = (card) => {
+  card.innerHTML = `<div class="toy"><h3>${pulls.length} merged, one square each</h3>
+    <div class="wall">${pulls.map((m) => `<button type="button" style="--c:${tone(m.repo)}"></button>`).join("")}</div>
+    <p class="verdict pulled" aria-live="polite"><a target="_blank" rel="noopener"></a><small></small></p></div>`;
+  const squares = qq(card, ".wall button"), name = (repo: string) => projects.find((p) => p.repo === repo)!.name;
+  squares.forEach((b, i) => b.setAttribute("aria-label", `${name(pulls[i].repo)}: ${pulls[i].title}`));
+  const pick = (i: number) => {
+    press(squares, i);
+    const a = q<HTMLAnchorElement>(card, ".pulled a");
+    a.href = link(pulls[i]);
+    a.textContent = pulls[i].title;
+    q(card, ".pulled small").textContent = `${name(pulls[i].repo)}, #${pulls[i].number}`;
+  };
+  squares.forEach((b, i) => b.addEventListener("click", () => pick(i)));
+  pick(Math.max(0, pulls.findIndex((m) => m.repo === "sidhvik17/flashkv" && m.number === 42)));
 };
 
 /* ---- CreditSense: the GSTIN gate, with the real check-character sum ---- */
@@ -266,4 +285,4 @@ const designmate: Toy = (card, calm) => {
   out.textContent = talk[0][1];
 };
 
-export const toys: Record<string, Toy> = { achievements: trophies, creditsense, budget, ghost, offerledger, recoup, smartattend, coderefine, designmate };
+export const toys: Record<string, Toy> = { achievements: trophies, opensource, creditsense, budget, ghost, offerledger, recoup, smartattend, coderefine, designmate };
