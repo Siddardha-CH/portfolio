@@ -33,7 +33,7 @@ export const achievements: [string, string, string][] = [
   ["873", "TCS CodeVita global rank", "Season 13, and the best result in my college."],
   ["Runner-up", "AGENTX Hackathon", "Finance domain, with a loan status agent built on Salesforce."],
   ["933", "LeetCode problems", "Contest rating 1,698, and a longest streak of 299 days."],
-  ["CCNA 1-3", "Cisco certificates", "All three CCNA courses, plus Machine Learning from NPTEL."],
+  [`${pulls.length} merged`, "Open source pull requests", `Merged into ${projects.length} projects in December 2026. See them on the next page.`],
 ];
 
 // The full-screen stops, in order. Achievements come first, then open source, then the projects.
@@ -140,9 +140,6 @@ export const numbersDate = "LeetCode numbers checked in December 2026.";
 export const certificates: [string, string][] = [
   ["Certified Agentforce Specialist", "Salesforce"],
   ["Machine Learning", "NPTEL"],
-  ["CCNA 1: Introduction to Networks", "Cisco Networking Academy"],
-  ["CCNA 2: Switching, Routing, and Wireless Essentials", "Cisco Networking Academy"],
-  ["CCNA 3: Enterprise Networking, Security, and Automation", "Cisco Networking Academy"],
   ["OCI 2025 AI Foundations Associate", "Oracle"],
   ["Python Essentials 1 and 2", "Cisco Networking Academy"],
   ["Data Structures and Algorithms in Java", "Udemy"],
