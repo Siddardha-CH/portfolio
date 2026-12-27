@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "open-source": "node scripts/open-source.mjs"
   },
   "dependencies": {
     "@fontsource-variable/funnel-display": "^5.3.1",

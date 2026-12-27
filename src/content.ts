@@ -140,3 +140,42 @@ export const certificates: [string, string][] = [
   ["Data Structures and Algorithms in Java", "Udemy"],
 ];
 export const alsoFinished = "Also finished: Networking Essentials (Cisco), Introduction to HTML, CSS and JavaScript (IBM) and Java Intermediate (SoloLearn).";
+
+// Open source. The full list of merged pull requests is src/open-source.json (refresh it with: npm run open-source).
+const pull = (repo: string, n: number) => `https://github.com/${repo}/pull/${n}`;
+export const openSource = {
+  lead: "Bug fixes, tests and small features in other people's projects, mostly Java. Each one was accepted by the people who run that project.",
+  // The ones worth reading first: what changed, where, and the pull request.
+  picks: [
+    ["A crash can no longer bring a deleted key back", "flashkv, a database engine", pull("sidhvik17/flashkv", 42)],
+    ["Long chains with error handlers stopped overflowing the stack", "higher-kinded-j, a Java library", pull("higher-kinded-j/higher-kinded-j", 2048)],
+    ["Every use of the kill switch is now sealed in the audit trail", "regulus, compliance for AI agents", pull("esploro-group/regulus", 358)],
+    ["Added /proc/cpuinfo and /proc/version", "an operating system kernel in Java", pull("JackFurton/who-would-build-a-kernel-in-java", 399)],
+    ["AWS secret keys left in code now get caught", "hygieneMojo, a Maven plugin", pull("HygieneLabs/hygieneMojo", 152)],
+    ["Private fields stay private when JSON fails", "jev-resilience, for Spring WebFlux", pull("Vicente-MD/jev-resilience", 72)],
+  ] as [string, string, string][],
+  own: {
+    name: "spring-check", href: gh + "spring-check",
+    text: "I also run a project of my own. spring-check finds common beginner mistakes in Spring Boot code, with 44 rules, and runs as a GitHub Action. More than 30 other people have had their work merged into it.",
+  },
+  // One plain line for each project. A project without a line still shows up on the page.
+  about: {
+    "HygieneLabs/hygieneMojo": "A Maven plugin that checks builds for secrets, risky packages and bad settings.",
+    "zawstudiodev/zawstudioReelsKit": "A toolkit that renders short vertical videos.",
+    "esploro-group/regulus": "Audit trails, policies and a kill switch for AI agents.",
+    "rdxhemadri/Fake-News-Detection-System": "A fact-checking tool with an API and a command line.",
+    "Vicente-MD/jev-resilience": "A Spring starter that spots failures hidden in successful responses.",
+    "higher-kinded-j/higher-kinded-j": "Functional programming tools for modern Java.",
+    "sidhvik17/flashkv": "A key-value database engine in plain Java.",
+    "ReeceHarding/agent-skills": "Tools that help AI coding agents work better.",
+    "mohmad-dev/egypt-id-js": "Reads and checks Egyptian national ID numbers.",
+    "zuhalsicim/sql-rewrite-scorecard": "Checks which SQL rewrites are safe when a column can be empty.",
+    "draarivpatel-ui/sentinel-lint": "Finds security mistakes in workflows, containers and settings files.",
+    "Omnix-hq/Omnix-App": "A team documents and tasks app for phone and desktop.",
+    "b0gz1b/dove": "A Discord bot for polls with many voting methods.",
+    "JackFurton/who-would-build-a-kernel-in-java": "An operating system kernel written in Java.",
+    "KHolodilin/spring-transactional-outbox-kafka": "Reliable messages between Spring Boot, Kafka and PostgreSQL.",
+    "OlexiyOdarchuk/monobank-rs": "A Rust library for the monobank API.",
+    "nishant-Tiwari24/notype": "Private voice dictation.",
+  } as Record<string, string>,
+};

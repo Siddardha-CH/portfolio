@@ -1,4 +1,5 @@
-import { about, alsoFinished, certificates, journey, me, numbers, numbersDate, worlds } from "./content.ts";
+import { about, alsoFinished, certificates, journey, me, numbers, numbersDate, openSource, worlds } from "./content.ts";
+import log from "./open-source.json" with { type: "json" };
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const out = (href: string) => (href.startsWith("http") ? `href="${href}" target="_blank" rel="noopener"` : `href="${href}"`);
@@ -10,7 +11,7 @@ function sheet(i: number) {
   return `
 <div class="sheet" data-i="${i}" style="--bg:${w.bg};--ink:${w.ink}">
   <${tag} class="name"${hide}><span class="first">${me.first}</span> <span class="last">${me.last}</span></${tag}>
-  <nav class="nav" aria-label="Main"><a href="#work" data-go="1">Work</a><a href="#about">About</a><a class="box" href="#hello">Say hello</a></nav>
+  <nav class="nav" aria-label="Main"><a href="#work" data-go="1">Work</a><a href="#open-source">Open source</a><a href="#about">About</a><a class="box" href="#hello">Say hello</a></nav>
   <div class="side">
     <div class="bubble">
       <h2>${w.name}</h2>
@@ -25,6 +26,56 @@ function sheet(i: number) {
 </div>`;
 }
 
+/* ---- open source: every number is counted from the list, so none of them can drift ---- */
+const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+const year = (iso: string) => iso.slice(0, 4);
+const projects = [...new Set(log.merged.map((m) => m.repo))]
+  .map((repo) => ({ repo, name: repo.split("/")[1], pulls: log.merged.filter((m) => m.repo === repo) }))
+  .sort((a, b) => b.pulls.length - a.pulls.length || a.name.localeCompare(b.name));
+const first = log.merged[0].merged, last = log.merged[log.merged.length - 1].merged;
+const sameMonth = first.slice(0, 7) === last.slice(0, 7);
+const span = `${sameMonth ? day(first).split(" ")[0] : day(first)}${year(first) === year(last) ? "" : " " + year(first)} to ${day(last)} ${year(last)}`;
+const tones = ["#2438ff", "#ff5533", "#ffc91f", "#c2126b", "#8fd0ff", "#ffffff", "#7a1fff"];
+const picks = () => `<ul class="certs">${openSource.picks.map(([what, where, href]) => `<li><a ${out(href)}><b>${esc(what)}</b><span>${esc(where)}</span></a></li>`).join("")}</ul>`;
+
+function openSourceSection() {
+  return `
+<section class="oss" id="open-source" aria-labelledby="oss-title">
+  <div class="oss-top">
+    <p class="huge" aria-hidden="true">${log.merged.length}</p>
+    <div>
+      <h2 id="oss-title"><span class="sr">${log.merged.length} </span>pull requests merged into ${projects.length} open source projects</h2>
+      <p class="when">${span}</p>
+      <p>${esc(openSource.lead)}</p>
+      <a class="box" href="/open-source/">See all ${log.merged.length}</a>
+    </div>
+  </div>
+  ${picks()}
+</section>`;
+}
+
+export function openSourcePage() {
+  return `
+<main class="oss oss-page">
+  <nav class="oss-nav" aria-label="Main"><a href="/">${me.first} ${me.last}</a><a href="/#about">About</a><a class="box" href="/#hello">Say hello</a></nav>
+  <h1>${log.merged.length} merged.</h1>
+  <p class="oss-lead">Pull requests of mine that ${projects.length} open source projects accepted, ${span}. ${esc(openSource.lead)}</p>
+  <div class="wall">${log.merged.map((m) => {
+    const p = projects.findIndex((x) => x.repo === m.repo);
+    return `<a ${out(`https://github.com/${m.repo}/pull/${m.number}`)} style="--c:${tones[p % tones.length]}" aria-label="${esc(`${projects[p].name}: ${m.title}`)}"></a>`;
+  }).join("")}</div>
+  <p class="wall-caption small">One square for each, oldest first. Point at one to see what it is.</p>
+  <section class="oss-own"><h2>${openSource.own.name}</h2><p>${esc(openSource.own.text)}</p><a class="box" ${out(openSource.own.href)}>See the project</a></section>
+  <h2 class="oss-all">Every one, by project</h2>
+  ${projects.map((p, n) => `<section class="oss-project">
+    <div><h3><i style="background:${tones[n % tones.length]}"></i><a ${out("https://github.com/" + p.repo)}>${esc(p.name)}</a></h3><p>${esc(openSource.about[p.repo] ?? "")}</p><p><b>${p.pulls.length} merged</b></p></div>
+    <ul>${p.pulls.map((m) => `<li><a ${out(`https://github.com/${m.repo}/pull/${m.number}`)}>${esc(m.title)}</a><span>#${m.number}, ${day(m.merged)}</span></li>`).join("")}</ul>
+  </section>`).join("")}
+  <p class="small">Counted on ${day(log.checked)} ${year(log.checked)}. Only pull requests to other people's projects are here.</p>
+  <p class="oss-back"><a class="box" href="/">Back to the portfolio</a></p>
+</main>`;
+}
+
 export function page() {
   return `
 <a class="skip" href="#about">Skip to About</a>
@@ -36,6 +87,7 @@ export function page() {
     <div class="guide" aria-hidden="true"><i class="shadow"></i><canvas></canvas></div>
   </div>
 </section>
+${openSourceSection()}
 
 <section class="about" id="about">
   <div class="about-text">

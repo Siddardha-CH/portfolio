@@ -1,0 +1,401 @@
+{
+ "checked": "2026-12-27",
+ "merged": [
+  {
+   "repo": "Vicente-MD/jev-resilience",
+   "number": 53,
+   "title": "test: cover detector HTTP 429 responses",
+   "merged": "2026-12-21T19:16:43Z"
+  },
+  {
+   "repo": "rdxhemadri/Fake-News-Detection-System",
+   "number": 45,
+   "title": "Fix missing request IDs on 401 and 429 responses",
+   "merged": "2026-12-22T09:01:23Z"
+  },
+  {
+   "repo": "rdxhemadri/Fake-News-Detection-System",
+   "number": 60,
+   "title": "Add a --jsonl batch mode to fnd check",
+   "merged": "2026-12-22T16:47:51Z"
+  },
+  {
+   "repo": "rdxhemadri/Fake-News-Detection-System",
+   "number": 59,
+   "title": "Cap the in-memory audit store at 1,000 records",
+   "merged": "2026-12-22T16:47:51Z"
+  },
+  {
+   "repo": "sidhvik17/flashkv",
+   "number": 29,
+   "title": "Compact a single table when it holds tombstones, and keep no empty table",
+   "merged": "2026-12-22T17:14:08Z"
+  },
+  {
+   "repo": "esploro-group/regulus",
+   "number": 298,
+   "title": "fix(agents-starter): report rejected or unknown A2A task status as FAILED",
+   "merged": "2026-12-22T17:41:36Z"
+  },
+  {
+   "repo": "sidhvik17/flashkv",
+   "number": 42,
+   "title": "Delete old tables oldest first after compaction, so a crash cannot bring a deleted key back",
+   "merged": "2026-12-22T18:31:24Z"
+  },
+  {
+   "repo": "rdxhemadri/Fake-News-Detection-System",
+   "number": 84,
+   "title": "Stream fnd check --jsonl input and return error rows for broken JSON",
+   "merged": "2026-12-22T18:37:43Z"
+  },
+  {
+   "repo": "higher-kinded-j/higher-kinded-j",
+   "number": 2013,
+   "title": "Open the Effect Path Cookbook's JDBC connection with Path.ioCallable",
+   "merged": "2026-12-22T22:29:22Z"
+  },
+  {
+   "repo": "higher-kinded-j/higher-kinded-j",
+   "number": 2027,
+   "title": "Refuse a null default in getOrElse on six more Paths",
+   "merged": "2026-12-23T00:07:02Z"
+  },
+  {
+   "repo": "sidhvik17/flashkv",
+   "number": 44,
+   "title": "Release the lock and every table after any failed open",
+   "merged": "2026-12-23T08:00:36Z"
+  },
+  {
+   "repo": "nishant-Tiwari24/notype",
+   "number": 27,
+   "title": "Linux: filter Whisper's multilingual subtitle credits on silence",
+   "merged": "2026-12-23T16:49:49Z"
+  },
+  {
+   "repo": "esploro-group/regulus",
+   "number": 343,
+   "title": "fix(identity): Claims answers false for a null role or purpose and names a null claim entry",
+   "merged": "2026-12-23T17:16:37Z"
+  },
+  {
+   "repo": "esploro-group/regulus",
+   "number": 347,
+   "title": "fix(privacy): RedactionResult treats null collections as empty and keeps unmodifiable copies",
+   "merged": "2026-12-23T17:26:41Z"
+  },
+  {
+   "repo": "OlexiyOdarchuk/monobank-rs",
+   "number": 208,
+   "title": "personal: client payment answers decode when an unrequired field is missing",
+   "merged": "2026-12-23T18:09:00Z"
+  },
+  {
+   "repo": "higher-kinded-j/higher-kinded-j",
+   "number": 2048,
+   "title": "Run IO and IOPath's error handlers in the effect run loop",
+   "merged": "2026-12-23T20:09:20Z"
+  },
+  {
+   "repo": "higher-kinded-j/higher-kinded-j",
+   "number": 2051,
+   "title": "Make the cancel race test wait until runAsync has returned",
+   "merged": "2026-12-23T20:55:16Z"
+  },
+  {
+   "repo": "Vicente-MD/jev-resilience",
+   "number": 61,
+   "title": "fix: name an invalid custom detector JSON Pointer without echoing its value",
+   "merged": "2026-12-23T22:57:31Z"
+  },
+  {
+   "repo": "esploro-group/regulus",
+   "number": 356,
+   "title": "feat(server): load custom policy files with --policy",
+   "merged": "2026-12-24T04:22:47Z"
+  },
+  {
+   "repo": "HygieneLabs/hygieneMojo",
+   "number": 20,
+   "title": "fix: report passwords in json files",
+   "merged": "2026-12-24T05:46:14Z"
+  },
+  {
+   "repo": "esploro-group/regulus",
+   "number": 357,
+   "title": "feat(audit): record the loaded policy digest on audited decisions",
+   "merged": "2026-12-24T07:43:32Z"
+  },
+  {
+   "repo": "KHolodilin/spring-transactional-outbox-kafka",
+   "number": 97,
+   "title": "fix: reject create order requests with null items",
+   "merged": "2026-12-24T07:54:18Z"
+  },
+  {
+   "repo": "esploro-group/regulus",
+   "number": 358,
+   "title": "feat(audit): seal kill-switch changes onto the audit chain",
+   "merged": "2026-12-24T07:59:44Z"
+  },
+  {
+   "repo": "HygieneLabs/hygieneMojo",
+   "number": 146,
+   "title": "fix(secrets): find a password passed to a setter or builder",
+   "merged": "2026-12-24T13:38:46Z"
+  },
+  {
+   "repo": "HygieneLabs/hygieneMojo",
+   "number": 151,
+   "title": "fix(secrets): scan scripts for the browser, Groovy, PowerShell and Jenkinsfiles",
+   "merged": "2026-12-24T13:38:56Z"
+  },
+  {
+   "repo": "HygieneLabs/hygieneMojo",
+   "number": 156,
+   "title": "fix: point at <parent> for elements of a parent from the local repository",
+   "merged": "2026-12-24T13:39:06Z"
+  },
+  {
+   "repo": "b0gz1b/dove",
+   "number": 159,
+   "title": "docs: add a pull request template",
+   "merged": "2026-12-24T14:06:06Z"
+  },
+  {
+   "repo": "zawstudiodev/zawstudioReelsKit",
+   "number": 200,
+   "title": "Report a damaged asset manifest instead of ending in a traceback",
+   "merged": "2026-12-24T14:16:15Z"
+  },
+  {
+   "repo": "zawstudiodev/zawstudioReelsKit",
+   "number": 169,
+   "title": "Show the good events when a line of the event log is damaged",
+   "merged": "2026-12-24T14:20:12Z"
+  },
+  {
+   "repo": "zawstudiodev/zawstudioReelsKit",
+   "number": 235,
+   "title": "Keep emoji, flags and accented letters whole in split",
+   "merged": "2026-12-24T14:39:13Z"
+  },
+  {
+   "repo": "zawstudiodev/zawstudioReelsKit",
+   "number": 236,
+   "title": "Play mono scores at the right speed and refuse sound that cannot be written",
+   "merged": "2026-12-24T14:40:20Z"
+  },
+  {
+   "repo": "zawstudiodev/zawstudioReelsKit",
+   "number": 238,
+   "title": "Refuse render options that the chosen engine would ignore",
+   "merged": "2026-12-24T14:42:08Z"
+  },
+  {
+   "repo": "zawstudiodev/zawstudioReelsKit",
+   "number": 234,
+   "title": "Explain a missing file, a missing sound track and silence in reels loudness",
+   "merged": "2026-12-24T14:56:21Z"
+  },
+  {
+   "repo": "HygieneLabs/hygieneMojo",
+   "number": 147,
+   "title": "fix(vulnerabilities): rate a vulnerability by its CVSS 3 vector when the database gives no word",
+   "merged": "2026-12-24T15:28:26Z"
+  },
+  {
+   "repo": "HygieneLabs/hygieneMojo",
+   "number": 150,
+   "title": "fix(plugins): accept a plugin version from the plugins of the parent",
+   "merged": "2026-12-24T15:36:51Z"
+  },
+  {
+   "repo": "HygieneLabs/hygieneMojo",
+   "number": 149,
+   "title": "fix(vulnerabilities): try OSV again for the details of a vulnerability",
+   "merged": "2026-12-24T15:36:53Z"
+  },
+  {
+   "repo": "HygieneLabs/hygieneMojo",
+   "number": 155,
+   "title": "fix: warn when no project runs the repository-wide checks",
+   "merged": "2026-12-24T15:37:08Z"
+  },
+  {
+   "repo": "rdxhemadri/Fake-News-Detection-System",
+   "number": 92,
+   "title": "Return the non-object error for null and malformed JSON bodies",
+   "merged": "2026-12-24T15:37:33Z"
+  },
+  {
+   "repo": "Vicente-MD/jev-resilience",
+   "number": 66,
+   "title": "fix: keep malformed detector URLs out of startup errors",
+   "merged": "2026-12-24T15:39:22Z"
+  },
+  {
+   "repo": "HygieneLabs/hygieneMojo",
+   "number": 152,
+   "title": "fix(secrets): find AWS secret access keys",
+   "merged": "2026-12-24T16:27:20Z"
+  },
+  {
+   "repo": "HygieneLabs/hygieneMojo",
+   "number": 154,
+   "title": "fix: scan a package named target",
+   "merged": "2026-12-24T16:40:52Z"
+  },
+  {
+   "repo": "HygieneLabs/hygieneMojo",
+   "number": 148,
+   "title": "fix(vulnerabilities): ask OSV once per build for the same packages",
+   "merged": "2026-12-24T18:32:02Z"
+  },
+  {
+   "repo": "HygieneLabs/hygieneMojo",
+   "number": 145,
+   "title": "fix(secrets): find a password under the key pass",
+   "merged": "2026-12-24T18:39:12Z"
+  },
+  {
+   "repo": "HygieneLabs/hygieneMojo",
+   "number": 153,
+   "title": "fix(secrets): a dollar inside a value is part of it",
+   "merged": "2026-12-24T18:40:06Z"
+  },
+  {
+   "repo": "HygieneLabs/hygieneMojo",
+   "number": 216,
+   "title": "fix(secrets): find passwords after \"\"\" in a comment and inside ''' blocks",
+   "merged": "2026-12-24T20:20:32Z"
+  },
+  {
+   "repo": "sidhvik17/flashkv",
+   "number": 50,
+   "title": "Write SSTables under a temporary name so a crash can't leave a broken table",
+   "merged": "2026-12-24T22:56:23Z"
+  },
+  {
+   "repo": "zawstudiodev/zawstudioReelsKit",
+   "number": 244,
+   "title": "Refuse delays below one sample and duck the start for a hit before zero",
+   "merged": "2026-12-24T23:51:26Z"
+  },
+  {
+   "repo": "zawstudiodev/zawstudioReelsKit",
+   "number": 245,
+   "title": "Join animated films in temp folders with an apostrophe or Polish letters",
+   "merged": "2026-12-24T23:54:12Z"
+  },
+  {
+   "repo": "zawstudiodev/zawstudioReelsKit",
+   "number": 243,
+   "title": "Find the clone from a subfolder and explain when skills or ci run outside it",
+   "merged": "2026-12-24T23:54:45Z"
+  },
+  {
+   "repo": "HygieneLabs/hygieneMojo",
+   "number": 223,
+   "title": "fix: leave the files of submodules and other clones to their own repository",
+   "merged": "2026-12-25T06:11:48Z"
+  },
+  {
+   "repo": "HygieneLabs/hygieneMojo",
+   "number": 224,
+   "title": "fix(hidden): check Jenkinsfiles, Makefiles, .vue, .css and .env files, and file names",
+   "merged": "2026-12-25T06:12:02Z"
+  },
+  {
+   "repo": "draarivpatel-ui/sentinel-lint",
+   "number": 157,
+   "title": "Follow merge keys directly below services in the Compose rules",
+   "merged": "2026-12-25T06:53:09Z"
+  },
+  {
+   "repo": "ReeceHarding/agent-skills",
+   "number": 11,
+   "title": "Keep parallel reads from overwriting each other",
+   "merged": "2026-12-25T06:59:53Z"
+  },
+  {
+   "repo": "ReeceHarding/agent-skills",
+   "number": 10,
+   "title": "List files changed by shell commands",
+   "merged": "2026-12-25T06:59:53Z"
+  },
+  {
+   "repo": "rdxhemadri/Fake-News-Detection-System",
+   "number": 93,
+   "title": "Report the System 2 agent's real state in /health instead of always ready",
+   "merged": "2026-12-25T07:11:05Z"
+  },
+  {
+   "repo": "Omnix-hq/Omnix-App",
+   "number": 105,
+   "title": "Reject future timestamps when restoring cached mobile pages",
+   "merged": "2026-12-25T09:22:21Z"
+  },
+  {
+   "repo": "Vicente-MD/jev-resilience",
+   "number": 72,
+   "title": "fix: keep DTO debug strings out of detectors when JSON serialization fails",
+   "merged": "2026-12-25T15:26:21Z"
+  },
+  {
+   "repo": "HygieneLabs/hygieneMojo",
+   "number": 222,
+   "title": "fix(migrations): find equal versions in different subfolders of db/migration",
+   "merged": "2026-12-25T19:05:06Z"
+  },
+  {
+   "repo": "higher-kinded-j/higher-kinded-j",
+   "number": 2107,
+   "title": "Add hkj-test to the test class path with one Gradle plugin setting",
+   "merged": "2026-12-25T21:55:15Z"
+  },
+  {
+   "repo": "Vicente-MD/jev-resilience",
+   "number": 77,
+   "title": "test(payment): show which errors count toward a fail-closed breaker",
+   "merged": "2026-12-26T04:00:06Z"
+  },
+  {
+   "repo": "mohmad-dev/egypt-id-js",
+   "number": 37,
+   "title": "feat: add getBirthDay(id) helper",
+   "merged": "2026-12-26T05:32:43Z"
+  },
+  {
+   "repo": "zuhalsicim/sql-rewrite-scorecard",
+   "number": 56,
+   "title": "Rule 1: check NOT (x IN (...) AND x IS NOT NULL), which Django writes",
+   "merged": "2026-12-26T09:11:40Z"
+  },
+  {
+   "repo": "HygieneLabs/hygieneMojo",
+   "number": 303,
+   "title": "fix(secrets): scan SQL, batch files and Makefiles",
+   "merged": "2026-12-26T16:11:58Z"
+  },
+  {
+   "repo": "HygieneLabs/hygieneMojo",
+   "number": 304,
+   "title": "fix(secrets): find a passphrase",
+   "merged": "2026-12-26T16:12:05Z"
+  },
+  {
+   "repo": "HygieneLabs/hygieneMojo",
+   "number": 305,
+   "title": "fix(secrets): read ENV NAME value in a Dockerfile",
+   "merged": "2026-12-26T16:12:12Z"
+  },
+  {
+   "repo": "JackFurton/who-would-build-a-kernel-in-java",
+   "number": 399,
+   "title": "procfs: add /proc/cpuinfo and /proc/version",
+   "merged": "2026-12-26T19:59:42Z"
+  }
+ ]
+}

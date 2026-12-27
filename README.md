@@ -17,6 +17,8 @@ npm run build    # type-check, then build to dist/
 | Any words, links, colours, achievements, numbers or certificates | `src/content.ts` |
 | Your photos in the About section | put them in `public/`, then set `photo` and `photoOff` in `src/content.ts` |
 | How the 3D figure looks | `LOOK` and `HOODIES` in `src/guide.ts` |
+| Open source: the words and the picks | `openSource` in `src/content.ts` |
+| Open source: the list and the numbers | run `npm run open-source` to fetch them from GitHub again |
 | A demo window | `src/toys.ts` |
 | Layout and type | `src/style.css` |
 
